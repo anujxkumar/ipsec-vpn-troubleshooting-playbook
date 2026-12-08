@@ -1,0 +1,39 @@
+<timestamp>	ipsec	INFO	11[IKE] IKE_SA 00000000-bb2b-3f16-b8bd-c1264651d390[2697] state change: CONNECTING => DESTROYING
+<timestamp>	ipsec	INFO	11[IKE] activating INFORMATIONAL task
+<timestamp>	ipsec	INFO	11[IKE] activating new tasks
+<timestamp>	ipsec	INFO	11[IKE] queueing INFORMATIONAL task
+<timestamp>	ipsec	INFO	11[IKE] no shared key found for 198.51.100.10 - 203.0.113.20
+<timestamp>	ipsec	INFO	11[IKE] no shared key found for '198.51.100.10'[198.51.100.10] - '%any'[203.0.113.20]
+<timestamp>	ipsec	INFO	15[IKE] MAIN_MODE task
+<timestamp>	ipsec	INFO	15[IKE] ISAKMP_VENDOR task
+<timestamp>	ipsec	INFO	15[IKE] reinitiating already active tasks
+<timestamp>	ipsec	INFO	15[IKE] received FRAGMENTATION vendor ID
+<timestamp>	ipsec	INFO	15[IKE] received FRAGMENTATION vendor ID
+<timestamp>	ipsec	INFO	15[IKE] received DPD vendor ID
+<timestamp>	ipsec	INFO	15[IKE] received NAT-T (RFC 3947) vendor ID
+<timestamp>	ipsec	INFO	06[IKE] sending retransmit 1 of request message ID 0, seq 1
+<timestamp>	ipsec	INFO	09[IKE] IKE_SA 00000000-bb2b-3f16-b8bd-c1264651d390[2697] state change: CREATED => CONNECTING
+<timestamp>	ipsec	INFO	09[IKE] initiating Main Mode IKE_SA 00000000-bb2b-3f16-b8bd-c1264651d390[2697] to 203.0.113.20
+<timestamp>	ipsec	INFO	09[IKE] sending draft-ietf-ipsec-nat-t-ike-02\n vendor ID
+<timestamp>	ipsec	INFO	09[IKE] sending NAT-T (RFC 3947) vendor ID
+<timestamp>	ipsec	INFO	09[IKE] sending FRAGMENTATION vendor ID
+<timestamp>	ipsec	INFO	09[IKE] sending DPD vendor ID
+<timestamp>	ipsec	INFO	09[IKE] sending XAuth vendor ID
+<timestamp>	ipsec	INFO	09[IKE] activating ISAKMP_NATD task
+<timestamp>	ipsec	INFO	09[IKE] activating ISAKMP_CERT_POST task
+<timestamp>	ipsec	INFO	09[IKE] activating MAIN_MODE task
+<timestamp>	ipsec	INFO	09[IKE] activating ISAKMP_CERT_PRE task
+<timestamp>	ipsec	INFO	09[IKE] activating ISAKMP_VENDOR task
+<timestamp>	ipsec	INFO	09[IKE] activating new tasks
+<timestamp>	ipsec	INFO	09[IKE] queueing QUICK_MODE task
+<timestamp>	ipsec	INFO	09[IKE] queueing ISAKMP_NATD task
+<timestamp>	ipsec	INFO	09[IKE] queueing ISAKMP_CERT_POST task
+<timestamp>	ipsec	INFO	09[IKE] queueing MAIN_MODE task
+<timestamp>	ipsec	INFO	09[IKE] queueing ISAKMP_CERT_PRE task
+<timestamp>	ipsec	INFO	09[IKE] queueing ISAKMP_VENDOR task
+<timestamp>	ipsec	INFO	10[IKE] IKE_SA 00000000-bb2b-3f16-b8bd-c1264651d390[2696] state change: CONNECTING => DESTROYING
+<timestamp>	ipsec	INFO	10[IKE] activating INFORMATIONAL task
+<timestamp>	ipsec	INFO	10[IKE] activating new tasks
+<timestamp>	ipsec	INFO	10[IKE] queueing INFORMATIONAL task
+<timestamp>	ipsec	INFO	10[IKE] no shared key found for 198.51.100.10 - 203.0.113.20
+<timestamp>	ipsec	INFO	10[IKE] no shared key found for '198.51.100.10'[198.51.100.10] - '%any'[203.0.113.20]
