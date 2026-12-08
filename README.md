@@ -3,6 +3,17 @@
 > **Use this when:** a site-to-site tunnel won't come up, flaps, or is "up" but passes no traffic, and you need to go from **log message → cause → fix** quickly on either end.
 > **Platforms:** strongSwan-based firewalls/routers (log format `[IKE] ...`), SonicWall, FortiGate, Palo Alto, Azure VPN Gateway, AWS VPN  ·  **Risk:** Low (diagnosis); changes on live tunnels need a window
 
+## Contents
+- [Repository contents](#repository-contents)
+- [1. The order that saves time](#1-the-order-that-saves-time)
+- [2. Discovery](#2-discovery)
+- [3. Common fixes (by symptom)](#3-common-fixes-by-symptom)
+- [4. Commands per platform](#4-commands-per-platform)
+- [5. Validation](#5-validation)
+- [6. Rollback](#6-rollback)
+- [7. Lessons learned](#7-lessons-learned)
+- [References](#references)
+
 ## Repository contents
 | Path | What it is |
 |---|---|
@@ -37,15 +48,100 @@ Fill [`templates/tunnel-parameter-sheet.md`](templates/tunnel-parameter-sheet.md
 | Up, but no traffic one way | Missing route, firewall policy, NAT not exempted, asymmetric routing |
 | Drops every N minutes | Lifetime/rekey mismatch, DPD settings, two tunnels claiming the same subnets |
 
-## 4. Validation
+## 4. Commands per platform
+Collect from **both** peers for the same attempt. Same list as [`docs/vendor-commands.md`](docs/vendor-commands.md); the log-message lookup table is in [`docs/message-to-cause.md`](docs/message-to-cause.md).
+
+### strongSwan-based devices
+~~~sh
+ipsec statusall            # legacy stroke
+swanctl --list-sas         # vici
+swanctl --log              # live log
+~~~
+
+### SonicWall (SonicOS 7)
+- GUI: **Monitor → Logs → System Logs** (filter category VPN), **Network → IPSec VPN → Rules and Settings** (status), **Monitor → VPN Sessions / Tunnels**.
+- CLI:
+~~~text
+show vpn tunnels ipsec
+show vpn policy "<name>"
+~~~
+
+### FortiGate
+~~~text
+diagnose vpn ike log-filter dst-addr4 203.0.113.20
+diagnose debug application ike -1
+diagnose debug enable
+# reproduce, then
+diagnose debug disable
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list name <phase1-name>
+~~~
+
+### Palo Alto
+~~~text
+show vpn ike-sa gateway <gw>
+show vpn ipsec-sa tunnel <tunnel>
+test vpn ike-sa gateway <gw>
+test vpn ipsec-sa tunnel <tunnel>
+less mp-log ikemgr.log
+show counter global filter delta yes | match ipsec
+~~~
+
+### Azure VPN Gateway
+~~~powershell
+Get-AzVirtualNetworkGatewayConnection -Name <conn> -ResourceGroupName <rg> | Select ConnectionStatus, IngressBytesTransferred, EgressBytesTransferred
+# Portal: VPN gateway → Diagnose and solve problems / VPN troubleshoot (writes IKE logs to a storage account)
+~~~
+
+### AWS Site-to-Site VPN
+~~~sh
+aws ec2 describe-vpn-connections --vpn-connection-ids vpn-xxxx --query "VpnConnections[0].VgwTelemetry"
+~~~
+
+### Packet capture (any Linux/BSD-based box)
+~~~sh
+tcpdump -ni <wan> 'udp port 500 or udp port 4500 or esp' and host 203.0.113.20
+~~~
+
+### Scan an exported log for known failures
+[`Find-IkeErrors.ps1`](scripts/Find-IkeErrors.ps1) prints each known failure message with the likely cause and the next check. Try it on the case-study log first:
+```powershell
+.\scripts\Find-IkeErrors.ps1 -Path .\evidence\ike-log-excerpt.log
+Get-Content .\firewall-export.log | .\scripts\Find-IkeErrors.ps1      # or pipe lines in
+```
+
+### Worked example
+[`docs/case-no-shared-key-found.md`](docs/case-no-shared-key-found.md) walks through an IKEv1 Main Mode loop ending in *no shared key found*: what the log shows (read bottom-up), the interpretation, likely causes in the order to check, and what to look at on the remote SonicWall. The sanitised log is [`evidence/ike-log-excerpt.log`](evidence/ike-log-excerpt.log).
+
+## 5. Validation
 - IKE SA and both child SAs up on both sides; packet counters increasing both directions.
 - Ping and an application test from each side; MTU test (`ping -f -l 1372` on Windows).
 - Rekey survives (wait one Phase 2 lifetime, or force a rekey).
 
-## 5. Rollback
+## 6. Rollback
 Keep the pre-change config export from both peers. If a change makes it worse, restore and re-collect logs before the next attempt.
 
-## 6. Lessons learned
+## 7. Lessons learned
 1. Read the **first** error, not the last. Most logs scroll a dozen secondary messages after the real one.
 2. "no shared key" is about **lookup** as much as the key itself: the device couldn't find a key for that pair of identities.
 3. Never paste PSKs in logs, tickets or chat. Compare them by retyping on both sides or by length + first/last character with the other admin on a call.
+
+---
+
+## References
+**Fortinet**
+- [IPsec related diagnose commands](https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/44240)
+
+**Palo Alto Networks**
+- [Troubleshoot your IPSec VPN tunnel connection](https://docs.paloaltonetworks.com/content/techdocs/en_US/network-security/ipsec-vpn/administration/troubleshooting/test-vpn-connectivity.html)
+- [Proxy ID for IPSec VPN](https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/get-started-with-ipsec-vpn-site-to-site/site-to-site-vpn-overview/proxy-id-for-ipsec-vpn)
+
+**Microsoft Azure**
+- [Troubleshoot VPN Gateway with diagnostic logs](https://learn.microsoft.com/troubleshoot/azure/vpn-gateway/troubleshoot-vpn-with-azure-diagnostics)
+- [Network Watcher VPN troubleshoot](https://learn.microsoft.com/azure/network-watcher/vpn-troubleshoot-overview)
+- [About VPN devices and IPsec/IKE parameters](https://learn.microsoft.com/azure/vpn-gateway/vpn-gateway-about-vpn-devices)
+
+**AWS**
+- [Troubleshoot Site-to-Site VPN with BGP](https://docs.aws.amazon.com/vpn/latest/s2svpn/Generic_Troubleshooting.html)
+- [Troubleshoot Site-to-Site VPN without BGP](https://docs.aws.amazon.com/vpn/latest/s2svpn/Generic_Troubleshooting_noBGP.html)
+- [Site-to-Site VPN logs](https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-logs.html)
