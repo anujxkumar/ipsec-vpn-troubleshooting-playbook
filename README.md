@@ -5,6 +5,13 @@
 >
 > **Try it:** [Interactive simulation: Challenge: network troubleshooting](https://anujxkumar.github.io/challenge-network.html), practise the console steps in a safe, modelled environment.
 
+> [!NOTE]
+> **In plain words:** A VPN tunnel between two sites is like a phone call that both ends must agree to set up, in two stages. When it fails, the logs usually say exactly why, but in very cryptic words. This playbook translates common log messages into the cause and the fix, for FortiGate, Palo Alto, SonicWall, Azure and AWS.
+>
+> **Who it helps:** Anyone on call for site-to-site VPNs.  
+> **What you end up with:** Faster fixes: from log line to cause to fix in minutes.  
+> **Real-world size:** Diagnosing is low risk. Changes on live tunnels need a maintenance window.
+
 **At a glance**
 
 ```mermaid
