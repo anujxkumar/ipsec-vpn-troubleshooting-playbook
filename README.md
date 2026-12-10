@@ -2,6 +2,21 @@
 
 > **Use this when:** a site-to-site tunnel won't come up, flaps, or is "up" but passes no traffic, and you need to go from **log message → cause → fix** quickly on either end.
 > **Platforms:** strongSwan-based firewalls/routers (log format `[IKE] ...`), SonicWall, FortiGate, Palo Alto, Azure VPN Gateway, AWS VPN  ·  **Risk:** Low (diagnosis); changes on live tunnels need a window
+>
+> **Try it:** [Interactive simulation: Challenge: network troubleshooting](https://anujxkumar.github.io/challenge-network.html), practise the console steps in a safe, modelled environment.
+
+**At a glance**
+
+```mermaid
+flowchart LR
+  A["Tunnel down or<br/>no traffic"] --> B{"Phase 1 up?"}
+  B -- no --> C["Check IKE version,<br/>PSK, proposals, peer IP"]
+  B -- yes --> D{"Phase 2 up?"}
+  D -- no --> E["Check selectors,<br/>PFS, lifetimes"]
+  D -- yes --> F{"Traffic passes?"}
+  F -- no --> G["Check routes,<br/>policies, NAT"]
+  F -- yes --> H["Healthy"]
+```
 
 ## Contents
 - [Repository contents](#repository-contents)
