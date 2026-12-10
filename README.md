@@ -27,6 +27,7 @@ flowchart LR
 
 ## Contents
 - [Repository contents](#repository-contents)
+- [Overview](#overview-what-a-site-to-site-tunnel-is-in-plain-words)
 - [1. The order that saves time](#1-the-order-that-saves-time)
 - [2. Discovery](#2-discovery)
 - [3. Common fixes (by symptom)](#3-common-fixes-by-symptom)
@@ -47,6 +48,19 @@ flowchart LR
 | [`evidence/ike-log-excerpt.log`](evidence/ike-log-excerpt.log) | The sanitised log from the case study |
 
 ---
+
+## Overview: what a site-to-site tunnel is, in plain words
+A site-to-site VPN joins two networks (two offices, or an office and Azure or AWS) across the internet, with everything inside encrypted. The two firewalls set it up in stages, and each stage has to match on both ends:
+
+| Stage | What happens | Everyday comparison |
+|---|---|---|
+| **Phase 1 (IKE)** | The two firewalls find each other, prove who they are (a shared key or a certificate) and agree how to talk securely | Two people meet and check each other's ID |
+| **Phase 2 (IPsec)** | They agree which networks may use the tunnel and how to encrypt that traffic | They agree what they'll hand over, and in which locked box |
+| **Traffic** | Routes, firewall rules and NAT must actually send the right traffic into the tunnel | The parcels still have to be handed over |
+
+Most failures are a **mismatch between the two ends**: a different key, different settings, or different lists of networks. This playbook helps you find which one, starting from the error message in the log.
+
+**In scope:** diagnosing policy-based and route-based IKEv1 and IKEv2 tunnels on the platforms listed above. **Out of scope:** designing a new VPN (see [azure-s2s-vpn-gateway](https://github.com/anujxkumar/azure-s2s-vpn-gateway) and [paloalto-fortigate-aws-s2s-vpn](https://github.com/anujxkumar/paloalto-fortigate-aws-s2s-vpn)) and remote-access (client) VPNs.
 
 ## 1. The order that saves time
 1. **Same attempt, both ends.** Get logs from both peers for the same minute. One side's log alone usually blames the wrong thing.
