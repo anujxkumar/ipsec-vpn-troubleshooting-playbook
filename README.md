@@ -3,7 +3,7 @@
 > **Use this when:** a site-to-site tunnel won't come up, flaps, or is "up" but passes no traffic, and you need to go from **log message → cause → fix** quickly on either end.
 > **Platforms:** strongSwan-based firewalls/routers (log format `[IKE] ...`), SonicWall, FortiGate, Palo Alto, Azure VPN Gateway, AWS VPN  ·  **Risk:** Low (diagnosis); changes on live tunnels need a window
 >
-> **Try it:** [Interactive simulation: Challenge: network troubleshooting](https://anujxkumar.github.io/challenge-network.html), practise the console steps in a safe, modelled environment.
+> **Try it:** [Interactive simulation: Azure hub-and-spoke network](https://anujxkumar.github.io/azure.html): build a site-to-site VPN and the routing behind it in a safe, modelled console.
 
 > [!NOTE]
 > **In plain words:** A VPN tunnel between two sites is like a phone call that both ends must agree to set up, in two stages. When it fails, the logs usually say exactly why, but in very cryptic words. This playbook translates common log messages into the cause and the fix, for FortiGate, Palo Alto, SonicWall, Azure and AWS.
