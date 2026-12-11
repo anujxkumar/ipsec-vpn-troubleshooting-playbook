@@ -25,6 +25,12 @@ flowchart LR
   F -- yes --> H["Healthy"]
 ```
 
+## See it in action
+
+[![Troubleshooting challenge: Network Watcher, effective routes and VPN troubleshoot](https://anujxkumar.github.io/assets/shot-network-challenge.jpg)](https://anujxkumar.github.io/challenge-network.html)
+
+*Troubleshooting challenge: Network Watcher, effective routes and VPN troubleshoot. The simulation uses a fictional company (Contoso) and runs in your browser. [Try it yourself](https://anujxkumar.github.io/challenge-network.html) (free, no sign-up).*
+
 ## Contents
 - [Repository contents](#repository-contents)
 - [Overview](#overview-what-a-site-to-site-tunnel-is-in-plain-words)
@@ -163,6 +169,16 @@ Keep the pre-change config export from both peers. If a change makes it worse, r
 3. Never paste PSKs in logs, tickets or chat. Compare them by retyping on both sides or by length + first/last character with the other admin on a call.
 
 ---
+
+## Symptoms and error messages this guide helps with
+
+If you searched for one of these, you're in the right place:
+
+- **IPsec log: "no shared key found"**: Pre-shared key or peer identity mismatch.
+- **`NO_PROPOSAL_CHOSEN`**: Encryption, integrity or DH group don't match between peers.
+- **`TS_UNACCEPTABLE`**: Traffic selectors / proxy IDs (local and remote subnets) don't match.
+- **`AUTH_FAILED`**: Authentication failed: PSK, certificate or IKE ID.
+- **IKE retransmits with no response**: UDP 500/4500 blocked or wrong peer IP.
 
 ## References
 **Fortinet**
